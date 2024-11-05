@@ -22,13 +22,22 @@ export default function AuthUser(){
     const [token,setToken] = useState(getToken());
     const [user,setUser] = useState(getUser());
 
-    const saveToken = (user,token) =>{
-        sessionStorage.setItem('token',JSON.stringify(token));
-        sessionStorage.setItem('user',JSON.stringify(user));
+    const saveToken = (user, token) => {
+        sessionStorage.setItem('token', JSON.stringify(token));
+        sessionStorage.setItem('user', JSON.stringify(user));
+        sessionStorage.setItem('userType', user.type); // Store user type
         setToken(token);
         setUser(user);
-        window.location.href="/"
-    }
+        navigate('/dashboard'); // Redirect to dashboard
+    };
+    
+    // const saveToken = (user,token) =>{
+    //     sessionStorage.setItem('token',JSON.stringify(token));
+    //     sessionStorage.setItem('user',JSON.stringify(user));
+    //     setToken(token);
+    //     setUser(user);
+    //     window.location.href="/"
+    // }
 
     // const logout = () => {
     //     sessionStorage.clear();

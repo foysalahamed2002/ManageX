@@ -46,35 +46,122 @@ const CustomerCreateUpdate = () => {
         <Fragment>
             <div className="container-fluid">
                 <div className="row">
-                    <div className="col-12">
-                        <div className="card">
+                    <div className="col-8">
+                        <div className="card mt-1">
                             <div className="card-body">
                                 <div className="row">
-                                    <h5 >Save Customer</h5>
+                                    <h5 >Company information</h5>
                                     <hr className="bg-light"/>
 
+                                     <div className="col-4 p-2">
+                                        <label className="form-label">Date <span style={{color: "red"}} title='required'>*</span></label>
+                                        <input value={FormValue.CustomerName} className="datepicker form-control form-control-sm" type="date"/>
+                                    </div>
                                     <div className="col-4 p-2">
-                                        <label className="form-label">Customer Name</label>
+                                        <label className="form-label">Company Name <span style={{color: "red"}} title='required'>*</span></label>
                                         <input onChange={(e)=>{store.dispatch(OnChangeCustomerInput({Name:"CustomerName",Value:e.target.value}))}} value={FormValue.CustomerName} className="form-control form-control-sm" type="text"/>
                                     </div>
                                     <div className="col-4 p-2">
-                                        <label className="form-label">Mobile No</label>
+                                        <label className="form-label">Mobile No <span style={{color: "red"}} title='required'>*</span></label>
                                         <input onChange={(e)=>{store.dispatch(OnChangeCustomerInput({Name:"Phone",Value:e.target.value}))}} value={FormValue.Phone} className="form-control form-control-sm" type="text"/>
                                     </div>
                                     <div className="col-4 p-2">
-                                        <label className="form-label">Email </label>
+                                        <label className="form-label">Email <span style={{color: "red"}} title='required'>*</span></label>
                                         <input onChange={(e)=>{store.dispatch(OnChangeCustomerInput({Name:"Email",Value:e.target.value}))}} value={FormValue.Email} className="form-control form-control-sm" type="text"/>
                                     </div>
+                                    <div className="col-4 p-2">
+                                        <label className="form-label">Packege <span style={{color: "red"}} title='required'>*</span></label>
+                                        <select className="form-select form-select-sm" id='exampleFormControlSelect1'>
+                                           <option selected>Select</option>
+                                            <option value="1">Admin</option>
+                                         </select>
+                                    </div>
+                                    <div className="col-4 p-2">
+                                        <label className="form-label">Share Price <span style={{color: "red"}} title='required'>*</span></label>
+                                        <input onChange={(e)=>{store.dispatch(OnChangeCustomerInput({Name:"Email",Value:e.target.value}))}} value={FormValue.Email} className="form-control form-control-sm" type="number"/>
+                                    </div>
                                     <div className="col-12 p-2">
-                                        <label className="form-label">Address</label>
+                                        <label className="form-label">Address <span style={{color: "red"}} title='required'>*</span></label>
                                         <textarea onChange={(e)=>{store.dispatch(OnChangeCustomerInput({Name:"Address",Value:e.target.value}))}} value={FormValue.Address}  className="form-control form-control-sm" rows={4}/>
+                                    </div>
+                                    <div className="col-4 p-2">
+                                        <label className="form-label">Starting balance</label>
+                                        <input onChange={(e)=>{store.dispatch(OnChangeCustomerInput({Name:"CustomerName",Value:e.target.value}))}} value={FormValue.CustomerName} className="form-control form-control-sm" type="text"/>
+                                    </div>
+                                    <div className="col-4 p-2">
+                                        <label className="form-label">Website</label>
+                                        <input onChange={(e)=>{store.dispatch(OnChangeCustomerInput({Name:"CustomerName",Value:e.target.value}))}} value={FormValue.CustomerName} className="form-control form-control-sm" type="text"/>
+                                    </div>
+                                    <div className="col-4 p-2">
+                                        <label className="form-label">Trade licence no <span style={{color: "red"}} title='required'>*</span></label>
+                                        <input onChange={(e)=>{store.dispatch(OnChangeCustomerInput({Name:"CustomerName",Value:e.target.value}))}} value={FormValue.CustomerName} className="form-control form-control-sm" type="text"/>
+                                    </div>
+                                    <div className="col-4 p-2">
+                                        <label className="form-label">Nid Photo </label>
+                                        <input className="form-control form-control-md" type="file"/>
+                                    </div>
+                                    <div className="col-4 p-2">
+                                        <label className="form-label">Nid Photo </label>
+                                        <input className="form-control form-control-md" type="file"/>
                                     </div>
                                 </div>
                                 <div className="row">
                                     <div className="col-4 p-2">
-                                        <button onClick={SaveChange} className="btn btn-sm my-3 btn-success">Save Change</button>
+                                        <button onClick={SaveChange} className="btn btn-sm my-3 btn-success">Submit</button>
                                     </div>
                                 </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div className="col-4">
+                        <div className="card mt-1">
+                            <div className="card-body">
+                                <div className="row">
+                                    <h5 >Login info</h5>
+                                    <hr className="bg-light"/>
+                                
+                                    <div className="col-6 p-2">
+                                        <label className="form-label">Role</label>
+                                        <select className="form-select form-select-sm" id='exampleFormControlSelect1'>
+                                           <option selected>Select</option>
+                                            <option value="1">Admin</option>
+                                         </select>
+                                      
+                                    </div>
+                                    <div className="col-6 p-2">
+                                        <label className="form-label">Login Name</label>
+                                        <input onChange={(e)=>{store.dispatch(OnChangeCustomerInput({Name:"Phone",Value:e.target.value}))}} value={FormValue.name} className="form-control form-control-sm" type="text"/>
+                                    </div>
+                                    <div className="col-6 p-2">
+                                        <label className="form-label">Login Email </label>
+                                        <input onChange={(e)=>{store.dispatch(OnChangeCustomerInput({Name:"Email",Value:e.target.value}))}} value={FormValue.Email} className="form-control form-control-sm" type="text"/>
+                                    </div>
+                                    <div className="col-6 p-2">
+                                        <label className="form-label">Login Phone </label>
+                                        <input onChange={(e)=>{store.dispatch(OnChangeCustomerInput({Name:"Email",Value:e.target.value}))}} value={FormValue.Email} className="form-control form-control-sm" type="text"/>
+                                    </div>
+                                    <div className="col-12 p-2">
+                                        <label className="form-label">Nid Number</label>
+                                        <input onChange={(e)=>{store.dispatch(OnChangeCustomerInput({Name:"Email",Value:e.target.value}))}} value={FormValue.Email} className="form-control form-control-sm" type="text"/>                                     
+                                    </div>
+                                    <div className="col-6 p-2">
+                                        <label className="form-label">Password </label>
+                                        <input onChange={(e)=>{store.dispatch(OnChangeCustomerInput({Name:"Email",Value:e.target.value}))}} value={FormValue.Email} className="form-control form-control-sm" type="text"/>
+                                    </div>
+                                    <div className="col-6 p-2">
+                                        <label className="form-label">Confirm Password </label>
+                                        <input onChange={(e)=>{store.dispatch(OnChangeCustomerInput({Name:"Email",Value:e.target.value}))}} value={FormValue.Email} className="form-control form-control-sm" type="text"/>
+                                    </div>
+                                    <div className="col-6 p-2">
+                                        <label className="form-label">Photo </label>
+                                        <input  className="form-control form-control-md" type="file"/>
+                                    </div>
+                                    <div className="col-6 p-2">
+                                        <label className="form-label">Nid Photo </label>
+                                        <input className="form-control form-control-md" type="file"/>
+                                    </div>
+                                </div>
+                              
                             </div>
                         </div>
                     </div>
