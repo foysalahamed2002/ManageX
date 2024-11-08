@@ -9,5 +9,36 @@
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
+    
+    <!-- <script>
+	$(document).on('click', "#noticeTitle", function (e) {
+		e.preventDefault();
+		$("#noticeModal").modal("show");
+		$("#modalNoticeTitle").html($(this).attr("noticeTitle"));
+		$("#modalNoticeDate").html($(this).attr("noticeDate"));
+		$("#modalNoticeDescription").html($(this).attr("details"));
+	});
+	
+	$(document).on('click', "#timer-slider .left", function (e) {
+		e.preventDefault();
+		var package_id = $("#timer-slider")
+		    .find('.active').prev('.item')
+		    .attr("id");
+		if(!package_id){
+			package_id=$("#timer-slider").find('.item:last-child').attr("id")
+		}
+		$("#package_id").val(package_id);
+	});
+	$(document).on('click', "#timer-slider .right", function (e) {
+		e.preventDefault();
+		var package_id = $("#timer-slider")
+		    .find('.active').next('.item')
+		    .attr("id");
+		if(!package_id){
+			package_id=$("#timer-slider").find('.item:first-child').attr("id")
+		}
+		$("#package_id").val(package_id);
+	});
+    </script> -->
   </body>
 </html>

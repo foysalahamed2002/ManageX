@@ -17,4 +17,22 @@ body {
     margin-bottom: 0;
 }
 
+.custom-padding {
+    padding: 15px;
+    background: #f5efef;
+  }
+  /* .login-header-2{
+    margin-left: 1200px;
+    margin-top: 0px;
+  } */
+  .login-header-2 p{
+    color: #000;
+    font-size: small;
+  }
+  .text-darkk{
+    color: #000;
+    font-size: 13px; 
+    font-family: 'Poppins', sans-serif !important;
+   }
+
 

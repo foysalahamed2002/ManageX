@@ -51,7 +51,7 @@ const SaleReport = () => {
                     <div className="card">
                         <div className="card-body">
                             <div className="row">
-                                <h5 >Sales Report by Date</h5>
+                                <h5 >Project Report by Date</h5>
                                 <hr className="bg-light"/>
 
                                 <div className="col-4 p-2">

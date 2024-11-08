@@ -5,10 +5,13 @@ import {AiOutlineUnorderedList, AiOutlineBank, AiOutlineLogout, AiOutlineMenu, A
 import {BsBagPlus, BsBagX, BsBox, BsCartPlus, BsCircle, BsGraphUp, BsPeople} from 'react-icons/bs';
 import {IoCreateOutline} from 'react-icons/io5';
 import {RiDashboardLine} from 'react-icons/ri';
-import { FaUniversity } from "react-icons/fa";
+import { FaUniversity,FaGift,FaUsers} from "react-icons/fa";
+import { TbSettings2 } from "react-icons/tb";
 import { IoIosGift } from "react-icons/io";
 import {TbTruckDelivery} from 'react-icons/tb';
 import logo from "../../assets/images/defaultLogo.png"
+import userPhoto from "../../assets/images/user.jpg"
+
 import {getUserDetails, removeSessions} from "../../helper/SessionHelper";
 import AuthUser from '../../AuthApi/AuthUser';
 
@@ -78,7 +81,31 @@ const MasterLayout = (props) => {
         },
       ],
     },
-   
+    {
+      title: 'Packages',
+      icon: <FaGift    className="side-bar-item-icon" />,
+      url: '/Customer',
+      subMenu: [
+        {
+          title: 'Add Package',
+          icon: <BsCircle size={16} className="side-bar-subitem-icon" />,
+          url: '/CustomerCreateUpdatePage',
+        },
+        {
+          title: 'Package List',
+          icon: (
+              <BsCircle size={16} className="side-bar-subitem-icon" />
+          ),
+          url: '/CustomerListPage',
+        },
+      ],
+    },
+    // {
+    //   title: 'Users',
+    //   icon: <FaUsers className="side-bar-item-icon" />,
+    //   url: '/CustomerCreateUpdatePage',
+    //   subMenu: [],
+    // },
     // {
     //   title: 'Product',
     //   icon: <BsBox className="side-bar-item-icon" />,
@@ -147,6 +174,30 @@ const MasterLayout = (props) => {
           title: 'Expense Report',
           icon: <BsCircle size={16} className="side-bar-subitem-icon" />,
           url: '/ExpenseReportPage',
+        },
+      ],
+    },
+    {
+      title: 'Settings',
+      icon: <TbSettings2  className="side-bar-item-icon" />,
+      url: '',
+      subMenu: [
+        {
+          title: 'Role',
+          icon: <BsCircle size={16} className="side-bar-subitem-icon" />,
+          url: '/Customer',
+          subMenu : [
+           {
+            title: 'Add Role',
+            icon: <BsCircle size={16} className="side-bar-subitem-icon" />,
+            url: '/CustomerCreateUpdatePage',
+           },
+           {
+            title: 'Role List',
+            icon: <BsCircle size={16} className="side-bar-subitem-icon" />,
+            url: '/CustomerCreateUpdatePage',
+           }
+          ],
         },
       ],
     },
@@ -222,10 +273,10 @@ const sidebarItems = userType === 'super' ? adminSidebarItems : superSidebarItem
 
             <div className="float-right h-auto d-flex align-items-center">
               <div className="user-dropdown">
-                <img className="icon-nav-img icon-nav"  alt=""/>
+                <img className="icon-nav-img icon-nav" src={userPhoto}  alt=""/>
                 <div className="user-dropdown-content ">
                   <div className="mt-4 text-center">
-                    <img className="icon-nav-img" alt=""/>
+                    <img className="icon-nav-img" src={userPhoto} alt=""/>
                     <h6>{userType}</h6>
                     <hr className="user-dropdown-divider  p-0"/>
                   </div>

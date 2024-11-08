@@ -51,11 +51,21 @@ const  Login = () => {
     return (
         <Fragment>
             <div className="container">
+                <div className="row ">
+                    <div className="col-lg-10 col-sm-6">
+                    <img src={logo} className="logo w-4" />
+
+                    </div>
+                    <div className="col-lg-2 mt-3 login-header-2 col-sm-6">
+                        <a href="javascript:void(0)"><p className=''>Need support?</p></a>
+                    </div>
+                </div>
                 <div className="row justify-content-center">
                     <div className="col-md-7 col-lg-6 center-screen">
                         <div className="card w-65  p-3">
                             <div className="card-body">
-                            <img src={logo} className="logo w-20" />
+                            {/* <img src={logo} className="logo w-20" /> */}
+                          
                                 <h3>SIGN IN</h3>
                                 <br/>
                                 <input type="email"
@@ -71,13 +81,14 @@ const  Login = () => {
                                 {/* <input ref={(input)=>passRef=input} placeholder="User Password" className="form-control" type="password"/> */}
                                 <br/>
                                 <button onClick={submitForm} className="btn btn-success w-100 animated ">Next</button>
-                                <div className="float-end mt-3">
+                                <div className="float-center mt-3">
                                     <span>
-                                        <Link className="text-center ms-3 h6" to="/Registration">Sign Up</Link>
+                                        <Link className="text-center ms-3 h6" to="/Registration">Be a subscriber?</Link>
                                         <span className="ms-1">|</span>
                                         <Link className="text-center ms-3 h6" to="/SendOTP">Forget Password</Link>
                                     </span>
                                 </div>
+                                <p className='mt-5'>Developed  By <a href="javascript:void(0)">Tech Makers BD</a></p>
                             </div>
                         </div>
                     </div>
