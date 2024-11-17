@@ -24,7 +24,7 @@ const  Login = () => {
                     console.log(res.data);
 
                     // Redirect to dashboard
-                    window.location.href = "/";
+                    window.location.href = "/Super";
                 })
                 .catch((error) => {
                     ErrorToast("Login failed. Please check your credentials.");

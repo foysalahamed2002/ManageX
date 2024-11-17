@@ -50,7 +50,7 @@ const CustomerCreateUpdate = () => {
                         <div className="card mt-1">
                             <div className="card-body">
                                 <div className="row">
-                                    <h5 >Company information</h5>
+                                    <h5>Company information</h5>
                                     <hr className="bg-light"/>
 
                                      <div className="col-4 p-2">

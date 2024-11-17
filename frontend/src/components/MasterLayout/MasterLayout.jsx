@@ -89,14 +89,14 @@ const MasterLayout = (props) => {
         {
           title: 'Add Package',
           icon: <BsCircle size={16} className="side-bar-subitem-icon" />,
-          url: '/CustomerCreateUpdatePage',
+          url: '/PackageCreate',
         },
         {
           title: 'Package List',
           icon: (
               <BsCircle size={16} className="side-bar-subitem-icon" />
           ),
-          url: '/CustomerListPage',
+          url: '/PackageList',
         },
       ],
     },
@@ -156,20 +156,20 @@ const MasterLayout = (props) => {
       url: '/Report',
       subMenu: [
         {
-          title: 'Sale Report',
+          title: 'Project Report',
           icon: <BsCircle size={16} className="side-bar-subitem-icon" />,
           url: '/SaleReportPage',
         },
-        {
-          title: 'Return Report',
-          icon: <BsCircle size={16} className="side-bar-subitem-icon" />,
-          url: '/ReturnReportPage',
-        },
-        {
-          title: 'Purchase Report',
-          icon: <BsCircle size={16} className="side-bar-subitem-icon" />,
-          url: '/PurchaseReportPage',
-        },
+        // {
+        //   title: 'Return Report',
+        //   icon: <BsCircle size={16} className="side-bar-subitem-icon" />,
+        //   url: '/ReturnReportPage',
+        // },
+        // {
+        //   title: 'Purchase Report',
+        //   icon: <BsCircle size={16} className="side-bar-subitem-icon" />,
+        //   url: '/PurchaseReportPage',
+        // },
         {
           title: 'Expense Report',
           icon: <BsCircle size={16} className="side-bar-subitem-icon" />,
@@ -262,7 +262,7 @@ const sidebarItems = userType === 'super' ? adminSidebarItems : superSidebarItem
   }
   return (
       <Fragment>
-        <Navbar className="fixed-top px-0 ">
+        <Navbar className="fixed-top px-0">
           <Container fluid={true}>
 
             <Navbar.Brand>

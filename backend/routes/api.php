@@ -2,6 +2,7 @@
 
 // use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\super\PackageController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -25,6 +26,14 @@ Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
 Route::post('/login',[AuthController::class,'login'] );
 
 Route::group(['middleware'=>'api'],function(){
+
+    //Package
+    Route::post('packages', [PackageController::class,'store']);
+    Route::get('packages', [PackageController::class,'index']);
+
+
+
+
     Route::post('logout',[AuthController::class,'logout']);
     Route::post('refresh', [AuthController::class,'refresh']);
     Route::post('me',[AuthController::class,'me']);
