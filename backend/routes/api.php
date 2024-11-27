@@ -30,6 +30,12 @@ Route::group(['middleware'=>'api'],function(){
     //Package
     Route::post('packages', [PackageController::class,'store']);
     Route::get('packages', [PackageController::class,'index']);
+    Route::put('packages/{id}', [PackageController::class,'update']);
+    Route::get('packages/{id}', [PackageController::class,'show']);
+    Route::delete('packages/{id}', [PackageController::class,'destroy']);
+
+    
+
 
 
 

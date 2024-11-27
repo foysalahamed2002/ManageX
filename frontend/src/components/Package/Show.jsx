@@ -10,39 +10,31 @@ import {apiUrl} from "../http";
 function PackageShow() {
 
     const [packages,setPackages] = useState();
-    
-    const fetchPackages = async () => { 
-        // try {
+    const fetchPackages = async () => {
+        try {
             const res = await fetch(`${apiUrl}packages`, {
                 method: 'GET',
                 headers: {
                     'Content-Type': 'application/json',
                     'Accept': 'application/json',
+                    // 'Authorization': `Bearer ${token()}`
                 }
             });
 
+            if (!res.ok) {
+                throw new Error(`Network response was not ok: ${res.statusText}`);
+            }
+
             const result = await res.json();
-            console.log(result);
-
-            // if (!res.ok) {
-            //     throw new Error(`Network response was not ok: ${res.statusText}`);
-            // }
-
-        //     const result = await res.json();
-        //     setPackages(result.data);
-        // } catch (error) {
-        //     console.error('Error fetching package:', error);
-        // }
+            setPackages(result.data);
+        } catch (error) {
+            console.error('Error fetching packages:', error);
+        }
     };
 
     useEffect(() => {
         fetchPackages();
     }, []);
-
-
-
-
-
 
 
 
@@ -144,44 +136,29 @@ function PackageShow() {
                                                         </tr>
                                                     </thead>
                                                     <tbody>
-                                                        <tr>
-                                                            <td><p className="text-xs text-start">1</p></td>
-                                                            <td><p className="text-xs text-start">Basic</p></td>
-                                                            <td><p className="text-xs text-start">500</p></td>
-                                                            <td><p className="text-xs text-start">100</p></td>
-                                                            <td><p className="text-xs text-start">100</p></td>
-                                                            <td><p className="text-xs text-start">100</p></td>
-                                                          
-                                                            <td>
-                                                                <a className="btn text-info btn-outline-light p-2 mb-0 btn-sm">
-                                                                    <AiOutlineEdit size={15} />
-                                                                </a>
-
-                                                                <button className="btn btn-outline-light text-danger p-2 mb-0 btn-sm ms-2">
-                                                                    <AiOutlineDelete size={15} />
-                                                                </button>
-                                                            </td>
-                                                        </tr>
-
-                                                        <tr>
-                                                            <td><p className="text-xs text-start">2</p></td>
-                                                            <td><p className="text-xs text-start">Diamond</p></td>
-                                                            <td><p className="text-xs text-start">500</p></td>
-                                                            <td><p className="text-xs text-start">100</p></td>
-                                                            <td><p className="text-xs text-start">100</p></td>
-                                                            <td><p className="text-xs text-start">100</p></td>
-                                                          
-                                                            <td>
-                                                                <a className="btn text-info btn-outline-light p-2 mb-0 btn-sm">
-                                                                    <AiOutlineEdit size={15} />
-                                                                </a>
-
-                                                                <button className="btn btn-outline-light text-danger p-2 mb-0 btn-sm ms-2">
-                                                                    <AiOutlineDelete size={15} />
-                                                                </button>
-                                                            </td>
-                                                        </tr>
-                                                      
+                                                        {
+                                                          packages && packages.map(packageData =>{
+                                                            (
+                                                                <tr key={packageData.id}>
+                                                                <td><p className="text-xs text-start">{packageData.title}</p></td>
+                                                                <td><p className="text-xs text-start">{packageData.monthlyFee}</p></td>
+                                                                <td><p className="text-xs text-start">{packageData.memberLimit}</p></td>
+                                                                <td><p className="text-xs text-start">{packageData.employeeLimit}</p></td>
+                                                                <td><p className="text-xs text-start">{packageData.accountLimit}</p></td>
+                                
+                                                                <td>
+                                                                    <a className="btn text-info btn-outline-light p-2 mb-0 btn-sm">
+                                                                        <AiOutlineEdit size={15} />
+                                                                    </a>
+    
+                                                                    <button className="btn btn-outline-light text-danger p-2 mb-0 btn-sm ms-2">
+                                                                        <AiOutlineDelete size={15} />
+                                                                    </button>
+                                                                </td>
+                                                            </tr>
+                                                            )
+                                                          })  
+                                                        } 
                                                     </tbody>
                                                 </table>
                                             </div>

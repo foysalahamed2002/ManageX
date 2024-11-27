@@ -14,11 +14,11 @@ class PackageController extends Controller
      */
     public function index()
     {
-        $company = Package::orderBy('created_at','ASC')->get();
+        $package = Package::orderBy('created_at','ASC')->get();
 
         return response()->json([
             'status' =>true,
-            'data' => $company
+            'data' => $package
         ]);
     }
 
@@ -63,39 +63,134 @@ class PackageController extends Controller
 
         return response()->json([
             'status' =>true,
-            'message' =>'Company added successfully!'
+            'message' =>'Package added successfully!'
         ]);
     }
 
     /**
      * Display the specified resource.
      */
-    public function show(string $id)
+    public function show($id)
     {
-        //
+    $package = Package::find($id);
+    if ($package == null) {
+        return response()->json([
+            'status' => false,
+            'message' => 'Package not found!'
+        ]);
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(string $id)
-    {
-        //
+    return response()->json([
+        'status' => true,
+        'data' => $package,
+    ]);
+
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id)
-    {
-        //
+    // public function update(Request $request, $id)
+    // {
+    //     $package = Package::find($id);
+
+    //     if ($package == null){
+    //         return response()->json([
+    //             'status' =>false,
+    //             'message' =>'Package not found!'
+    //         ]);
+    //     }
+    //     $validator = Validator::make($request->all(),[
+    //         'title' => 'required',
+    //         'monthlyFee' => 'required',
+    //         'memberLimit' => 'required',
+    //         'employeeLimit' =>'required',
+    //         'accountLimit' => 'required'
+    //     ]);
+
+    //     if($validator->fails()){
+    //         return response()->json([
+    //             'status' =>false,
+    //             'errors' =>$validator->errors()
+    //         ]);
+
+    //     }
+
+    //     $model->title = $request->title;
+    //     $model->monthlyFee = $request->monthlyFee;
+    //     $model->memberLimit = $request->memberLimit;
+    //     $model->employeeLimit = $request->employeeLimit;
+    //     $model->accountLimit = $request->accountLimit;
+    //     $model->description = $request->description;
+    //     $model->status = $request->status;
+    //     $model->save();
+
+    //     return response()->json([
+    //         'status' =>true,
+    //         'message' =>'Company updated successfully!'
+    //     ]);
+    // }
+
+    public function update(Request $request, $id)
+{
+    $package = Package::find($id);
+
+    if ($package == null) {
+        return response()->json([
+            'status' => false,
+            'message' => 'Package not found!'
+        ]);
     }
+
+    $validator = Validator::make($request->all(), [
+        'title' => 'required',
+        'monthlyFee' => 'required',
+        'memberLimit' => 'required',
+        'employeeLimit' => 'required',
+        'accountLimit' => 'required'
+    ]);
+
+    if ($validator->fails()) {
+        return response()->json([
+            'status' => false,
+            'errors' => $validator->errors()
+        ]);
+    }
+
+    $package->title = $request->title;
+    $package->monthlyFee = $request->monthlyFee;
+    $package->memberLimit = $request->memberLimit;
+    $package->employeeLimit = $request->employeeLimit;
+    $package->accountLimit = $request->accountLimit;
+    $package->description = $request->description;
+    $package->status = $request->status;
+    $package->save();
+
+    return response()->json([
+        'status' => true,
+        'message' => 'Package updated successfully!'
+    ]);
+}
 
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(string $id)
+    public function destroy($id)
     {
-        //
+        $package = Package::find($id);
+        if ($package == null) {
+            return response()->json([
+                'status' => false,
+                'message' => 'Package not found!'
+            ]);
+        }
+
+        $package->delete();
+    
+        return response()->json([
+            'status' => true,
+            'message' => 'Package delete successfully!'
+            
+        ]);
     }
 }
