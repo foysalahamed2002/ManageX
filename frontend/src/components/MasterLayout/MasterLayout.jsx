@@ -89,7 +89,7 @@ const MasterLayout = (props) => {
         {
           title: 'Add Package',
           icon: <BsCircle size={16} className="side-bar-subitem-icon" />,
-          url: '/PackageCreate',
+          url: '/PackageCreatePage',
         },
         {
           title: 'Package List',

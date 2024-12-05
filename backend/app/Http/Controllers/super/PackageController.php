@@ -87,50 +87,6 @@ class PackageController extends Controller
 
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
-    // public function update(Request $request, $id)
-    // {
-    //     $package = Package::find($id);
-
-    //     if ($package == null){
-    //         return response()->json([
-    //             'status' =>false,
-    //             'message' =>'Package not found!'
-    //         ]);
-    //     }
-    //     $validator = Validator::make($request->all(),[
-    //         'title' => 'required',
-    //         'monthlyFee' => 'required',
-    //         'memberLimit' => 'required',
-    //         'employeeLimit' =>'required',
-    //         'accountLimit' => 'required'
-    //     ]);
-
-    //     if($validator->fails()){
-    //         return response()->json([
-    //             'status' =>false,
-    //             'errors' =>$validator->errors()
-    //         ]);
-
-    //     }
-
-    //     $model->title = $request->title;
-    //     $model->monthlyFee = $request->monthlyFee;
-    //     $model->memberLimit = $request->memberLimit;
-    //     $model->employeeLimit = $request->employeeLimit;
-    //     $model->accountLimit = $request->accountLimit;
-    //     $model->description = $request->description;
-    //     $model->status = $request->status;
-    //     $model->save();
-
-    //     return response()->json([
-    //         'status' =>true,
-    //         'message' =>'Company updated successfully!'
-    //     ]);
-    // }
-
     public function update(Request $request, $id)
 {
     $package = Package::find($id);

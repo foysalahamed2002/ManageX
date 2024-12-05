@@ -2,6 +2,7 @@
 
 // use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\super\NoticeController;
 use App\Http\Controllers\super\PackageController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
@@ -36,11 +37,14 @@ Route::group(['middleware'=>'api'],function(){
 
     
 
-
-
-
-
     Route::post('logout',[AuthController::class,'logout']);
     Route::post('refresh', [AuthController::class,'refresh']);
     Route::post('me',[AuthController::class,'me']);
 });
+
+//Notice
+Route::post('notice', [NoticeController::class, 'store']);
+Route::get('notice', [NoticeController::class, 'index']);
+Route::put('notice/{id}', [NoticeController::class, 'update']);
+Route::get('notice/{id}', [NoticeController::class, 'show']);
+Route::delete('notice/{id}', [NoticeController::class, 'destroy']);

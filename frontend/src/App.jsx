@@ -39,6 +39,7 @@ import ExpenseTypeList from "./components/ExpenseType/ExpenseTypeList";
 import ExpenseTypeListPage from "./pages/ExpenseType/ExpenseTypeListPage";
 import PackageCreatePage from "./pages/Package/Create";
 import PackageShowPage from "./pages/Package/Show";
+import PackageEditPage from "./pages/Package/Edit";
 
 import './dashboard.css';
 const App = () => {
@@ -48,8 +49,10 @@ const App = () => {
             <Fragment>
                 <BrowserRouter>
                     <Routes>
-                        <Route exact path="/PackageCreate" element={<PackageCreatePage />} />
+                        <Route exact path="/PackageCreatePage" element={<PackageCreatePage />} />
                         <Route exact path="/PackageList" element={<PackageShowPage />} />
+                        <Route exact path="/PackageEdit/:id" element={<PackageEditPage />} />
+
 
                         <Route exact path="/BrandCreateUpdatePage" element={<BrandCreateUpdatePage />} />
                         <Route exact path="/BrandListPage" element={<BrandListPage />} />

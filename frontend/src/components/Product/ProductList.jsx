@@ -1,5 +1,5 @@
 import React, {Fragment, useEffect, useState} from 'react';
-import {DeleteProductRequest, ProductListRequest} from "../../APIRequest/ProductAPIRequest";
+//import {DeleteProductRequest, ProductListRequest} from "../../APIRe  quest/ProductAPIRequest";
 import {useSelector} from "react-redux";
 import {Link} from "react-router-dom";
 import {AiOutlineDelete, AiOutlineEdit} from "react-icons/ai";
