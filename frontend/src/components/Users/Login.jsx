@@ -22,9 +22,34 @@ const  Login = () => {
                     localStorage.setItem('token', res.data.access_token);
                     http.defaults.headers.common['Authorization'] = `Bearer ${res.data.access_token}`;
                     console.log(res.data);
-
                     // Redirect to dashboard
-                    window.location.href = "/Super";
+                    // window.location.href = "/super";
+                     // Check the user_type and redirect accordingly
+                     const userType = res.data.user_type;  // Assuming user_type is returned in the response
+                     switch (userType) {
+                        case 'client':
+                            window.location.href = "/client";
+                            break;
+                        case 'member':
+                            window.location.href = "/member";
+                            break;
+                        case 'patner':
+                            window.location.href = "/patner";
+                            break;
+                        case 'emp':
+                            window.location.href = "/employee";
+                            break;
+                        case 'super':
+                            window.location.href = "/super";
+                            break;
+                         case 'angelinvestor':
+                             window.location.href = "/angelinvestor";
+                             break;
+                        default:
+                            window.location.href = "/login";  // Default route if user_type is unknown
+                            break;
+                    }
+
                 })
                 .catch((error) => {
                     ErrorToast("Login failed. Please check your credentials.");
@@ -56,9 +81,9 @@ const  Login = () => {
                     <img src={logo} className="logo w-4" />
 
                     </div>
-                    <div className="col-lg-2 mt-3 login-header-2 col-sm-6">
+                    {/* <div className="col-lg-2 mt-3 login-header-2 col-sm-6">
                         <a href="javascript:void(0)"><p className=''>Need support?</p></a>
-                    </div>
+                    </div> */}
                 </div>
                 <div className="row justify-content-center">
                     <div className="col-md-7 col-lg-6 center-screen">
@@ -72,12 +97,16 @@ const  Login = () => {
                                  className="form-control" 
                                  placeholder="Enter email"
                                  onChange={e=>setEmail(e.target.value)}
-                                 id="email" />
+                                 id="email" 
+                                 required
+                                 />
                                 {/* <input ref={(input)=>emailRef=input} placeholder="User Email" className="form-control" type="email"/> */}
                                 <br/>
                                 <input type="password" className="form-control" placeholder="Enter password"
                             onChange={e => setPassword(e.target.value)}
-                        id="pwd" />
+                        id="pwd" 
+                        required
+                        />
                                 {/* <input ref={(input)=>passRef=input} placeholder="User Password" className="form-control" type="password"/> */}
                                 <br/>
                                 <button onClick={submitForm} className="btn btn-success w-100 animated ">Next</button>

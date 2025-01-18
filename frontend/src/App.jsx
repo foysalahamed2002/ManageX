@@ -54,7 +54,6 @@ import BankAccountShow from "./pages/Client/BankAccount/Show";
 import BankAccountEdit from "./pages/Client/BankAccount/Edit";
 
 // import ProtectedRoute from "./components/Layout/ProtectedRoute";
-
 import './dashboard.css';
 const App = () => {
 
@@ -69,8 +68,6 @@ const App = () => {
                         <Route exact path="/client" element={<AdminDashboardPage />} />
                         <Route exact path="/patner" element={<PatnerDashboardPage />} />
                         <Route exact path="/member" element={<MemberDashboardPage />} />
-
-
 
                         {/* Super Route*/}
                         {/* Package */}
