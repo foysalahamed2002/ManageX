@@ -1,7 +1,14 @@
-import React,{Fragment} from 'react';
-import {getToken} from "./helper/SessionHelper";
-import {BrowserRouter, Navigate, Route, Routes} from "react-router-dom";
+import React, { Fragment } from 'react';
+import { getToken } from "./helper/SessionHelper";
+import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
+// Dashboard
 import DashboardPage from "./pages/Dashboard/DashboardPage";
+import SuperDashboardPage from "./pages/Dashboard/SuperDashboardPage";
+import AdminDashboardPage from "./pages/Dashboard/AdminDashboardPage";
+import PatnerDashboardPage from "./pages/Dashboard/PatnerDashboard";
+import MemberDashboardPage from "./pages/Dashboard/MemberDashboardPage";
+
+
 import Page404 from "./pages/NotFound/Page404";
 import FullscreenLoader from "./components/MasterLayout/FullscreenLoader";
 import LoginPage from "./pages/Users/LoginPage";
@@ -10,80 +17,119 @@ import SendOTPPage from "./pages/Users/SendOTPPage";
 import VerifyOTPPage from "./pages/Users/VerifyOTPPage";
 import CreatePasswordPage from "./pages/Users/CreatePasswordPage";
 import ProfilePage from "./pages/Users/ProfilePage";
-import BrandCreateUpdatePage from "./pages/Brand/BrandCreateUpdatePage";
-import BrandListPage from "./pages/Brand/BrandListPage";
-import CategoryCreateUpdatePage from "./pages/Category/CategoryCreateUpdatePage";
-import CategoryListPage from "./pages/Category/CategoryListPage";
-import CustomerCreateUpdatePage from "./pages/Customer/CustomerCreateUpdatePage";
-import CustomerListPage from "./pages/Customer/CustomerListPage";
-import ExpenseTypeCreateUpdatePage from "./pages/ExpenseType/ExpenseTypeCreateUpdatePage";
-import ExpenseListPage from "./pages/Expense/ExpenseListPage";
-import ExpenseCreateUpdatePage from "./pages/Expense/ExpenseCreateUpdatePage";
-import ProductCreateUpdatePage from "./pages/Product/ProductCreateUpdatePage";
-import ProductListPage from "./pages/Product/ProductListPage";
-import PurchaseCreateUpdatePage from "./pages/Purchase/PurchaseCreateUpdatePage";
-import PurchaseListPage from "./pages/Purchase/PurchaseListPage";
+
 import PurchaseReportPage from "./pages/Report/PurchaseReportPage";
 import ReturnReportPage from "./pages/Report/ReturnReportPage";
 import SaleReportPage from "./pages/Report/SaleReportPage";
 import ExpenseReportPage from "./pages/Report/ExpenseReportPage";
-import ReturnCreateUpdatePage from "./pages/Return/ReturnCreateUpdatePage";
-import ReturnListPage from "./pages/Return/ReturnListPage";
-import SalesCreateUpdatePage from "./pages/Sales/SalesCreateUpdatePage";
-import SalesListPage from "./pages/Sales/SalesListPage";
-import SupplierCreateUpdatePage from "./pages/Supplier/SupplierCreateUpdatePage";
-import SupplierListPage from "./pages/Supplier/SupplierListPage";
-import ExpenseTypeList from "./components/ExpenseType/ExpenseTypeList";
-import ExpenseTypeListPage from "./pages/ExpenseType/ExpenseTypeListPage";
+
+//super
+import CompanyCreatePage from "./pages/Super/Company/CompanyCreatePage";
+import CompanyListPage from "./pages/Super/Company/CompanyListPage";
+import CompanyEditPage from "./pages/Super/Company/CompanyEditPage";
+import PackageCreatePage from "./pages/Super/Package/Create";
+import PackageShowPage from "./pages/Super/Package/Show";
+import PackageEditPage from "./pages/Super/Package/Edit";
+import PaymentCreatePage from "./pages/Super/Payment/Create";
+import PaymentShow from "./pages/Super/Payment/Show";
+import PaymentEdit from "./pages/Super/Payment/Edit";
+import NoticeCreatePage from "./pages/Super/Notice/Create";
+import NoticeShow from "./pages/Super/Notice/Show";
+import NoticeEdit from "./pages/Super/Notice/Edit";
+//client
+import MemberCreatePage from "./pages/Client/Member/Create";
+import MemberShow from "./pages/Client/Member/Show";
+import MemberEdit from "./pages/Client/Member/Edit";
+
+import ProjectCreatePage from "./pages/Client/Project/Create";
+import Projectshow from "./pages/Client/Project/Show";
+import ProjectEdit from "./pages/Client/Project/Edit";
+
+import ClientNoticeCreatePage from "./pages/Client/Notice/Create";
+import ClientNoticeShow from "./pages/Client/Notice/Show";
+import ClientNoticeEdit from "./pages/Client/Notice/Edit";
+
+import BankAccountCreatePage from "./pages/Client/BankAccount/Create";
+import BankAccountShow from "./pages/Client/BankAccount/Show";
+import BankAccountEdit from "./pages/Client/BankAccount/Edit";
+
+// import ProtectedRoute from "./components/Layout/ProtectedRoute";
+
 import './dashboard.css';
 const App = () => {
-    
-    if(getToken()){
+
+    if (getToken()) {
         return (
             <Fragment>
                 <BrowserRouter>
                     <Routes>
-                        <Route exact path="/BrandCreateUpdatePage" element={<BrandCreateUpdatePage />}/>
-                        <Route exact path="/BrandListPage" element={<BrandListPage />}/>
+                        {/* Dashboard */}
+                        {/* <Route exact path="/" element={<DashboardPage />} /> */}
+                        <Route exact path="/super" element={<SuperDashboardPage />} />
+                        <Route exact path="/client" element={<AdminDashboardPage />} />
+                        <Route exact path="/patner" element={<PatnerDashboardPage />} />
+                        <Route exact path="/member" element={<MemberDashboardPage />} />
 
-                        <Route exact path="/CategoryCreateUpdatePage" element={<CategoryCreateUpdatePage />}/>
-                        <Route exact path="/CategoryListPage" element={<CategoryListPage />}/>
 
-                        <Route exact path="/CustomerCreateUpdatePage" element={<CustomerCreateUpdatePage />}/>
-                        <Route exact path="/CustomerListPage" element={<CustomerListPage />}/>
 
-                        <Route exact path="/ExpenseTypeCreateUpdatePage" element={<ExpenseTypeCreateUpdatePage />}/>
-                        <Route exact path="/ExpenseTypeListPage" element={<ExpenseTypeListPage />}/>
+                        {/* Super Route*/}
+                        {/* Package */}
+                        <Route exact path="/package/create" element={<PackageCreatePage />} />
+                        <Route exact path="/package/list" element={<PackageShowPage />} />
+                        <Route exact path="/package/edit/:id" element={<PackageEditPage />} />
 
-                        <Route exact path="/ExpenseCreateUpdatePage" element={<ExpenseCreateUpdatePage />}/>
-                        <Route exact path="/ExpenseListPage" element={<ExpenseListPage />}/>
+                         {/* Payments */}
+                         <Route exact path="/payments/create" element={<PaymentCreatePage />} />
+                         <Route exact path="/payments/show" element={<PaymentShow />} />
+                         <Route exact path="/payments/edit/:id" element={<PaymentEdit />} />
 
-                        <Route exact path="/ProductCreateUpdatePage" element={<ProductCreateUpdatePage />}/>
-                        <Route exact path="/ProductListPage" element={<ProductListPage />}/>
+                        {/* Company */}
+                        <Route exact path="/company/create" element={<CompanyCreatePage />} />
+                        <Route exact path="/company/list" element={<CompanyListPage />} />
+                        <Route exact path="/company/edit/:id" element={<CompanyEditPage />} />
 
-                        <Route exact path="/PurchaseCreateUpdatePage" element={<PurchaseCreateUpdatePage />}/>
-                        <Route exact path="/PurchaseListPage" element={<PurchaseListPage />}/>
+                        {/* Notice */}
+                        <Route exact path="/notice/create" element={<NoticeCreatePage />} />
+                        <Route exact path="/notice/list" element={<NoticeShow />} />
+                        <Route exact path="/notice/edit/:id" element={<NoticeEdit />} />
+                        {/* Super end */}
 
-                        <Route exact path="/ReturnCreateUpdatePage" element={<ReturnCreateUpdatePage />}/>
-                        <Route exact path="/ReturnListPage" element={<ReturnListPage />}/>
+                        {/* Client Route*/}
+                        {/* member */}
+                        <Route exact path="/member/create" element={<MemberCreatePage />} />
+                        <Route exact path="/member/list" element={<MemberShow />} />
+                        <Route exact path="/member/edit/:id" element={<MemberEdit />} />
+                        {/* Project */}
+                        <Route exact path="/project/create" element={<ProjectCreatePage />} />
+                        <Route exact path="/project/list" element={<Projectshow />} />
+                        <Route exact path="/project/edit/:id" element={<ProjectEdit />} />
+                         {/* Bank account */}
+                        <Route exact path="/bank-accounts/create" element={<BankAccountCreatePage />} />
+                        <Route exact path="/bank-accounts/list" element={<BankAccountShow />} />
+                        <Route exact path="/bank-accounts/details/:id" element={<BankAccountEdit />} />
+                        {/* Notice */}
+                        <Route exact path="/notices/create" element={<ClientNoticeCreatePage />} />
+                        <Route exact path="/notices/list" element={<ClientNoticeShow />} />
+                        <Route exact path="/notices/details/:id" element={<ClientNoticeEdit />} />
 
-                        <Route exact path="/SalesCreateUpdatePage" element={<SalesCreateUpdatePage />}/>
-                        <Route exact path="/SalesListPage" element={<SalesListPage />}/>
 
-                        <Route exact path="/SupplierCreateUpdatePage" element={<SupplierCreateUpdatePage />}/>
-                        <Route exact path="/SupplierListPage" element={<SupplierListPage />}/>
+                        <Route exact path="/PurchaseReportPage" element={<PurchaseReportPage />} />
+                        <Route exact path="/ReturnReportPage" element={<ReturnReportPage />} />
+                        <Route exact path="/SaleReportPage" element={<SaleReportPage />} />
+                        <Route exact path="/ExpenseReportPage" element={<ExpenseReportPage />} />
 
-                        <Route exact path="/PurchaseReportPage" element={<PurchaseReportPage />}/>
-                        <Route exact path="/ReturnReportPage" element={<ReturnReportPage />}/>
-                        <Route exact path="/SaleReportPage" element={<SaleReportPage />}/>
-                        <Route exact path="/ExpenseReportPage" element={<ExpenseReportPage />}/>
 
-                        <Route exact path="/" element={<DashboardPage />}/>
-                        <Route exact path="/Profile" element={<ProfilePage/>}/>
-                        <Route path="*" element={<Page404/>}/>
+                        {/* Dashboard Routes */} 
+                        {/* <Route path="/Super" element={ <ProtectedRoute> <SuperDashboardPage /> </ProtectedRoute> } /> 
+                        <Route path="/Admin" element={ <ProtectedRoute> <AdminDashboardPage /> </ProtectedRoute> } /> 
+                        <Route path="/" element={ <ProtectedRoute> <DashboardPage /> </ProtectedRoute> } /> */}
+
+
+                        <Route exact path="/Profile" element={<ProfilePage />} />
+                        <Route path="*" element={<Page404 />} />
                     </Routes>
                 </BrowserRouter>
-                <FullscreenLoader/>
+                <FullscreenLoader />
             </Fragment>
         );
     }
@@ -92,16 +138,16 @@ const App = () => {
             <Fragment>
                 <BrowserRouter>
                     <Routes>
-                        <Route path="/" element={<Navigate to="/Login" replace />}/>
-                        <Route exact path="/Login" element={<LoginPage />}/>
-                        <Route exact path="/Registration" element={<RegistrationPage />}/>
-                        <Route exact path="/SendOTP" element={<SendOTPPage/>}/>
-                        <Route exact path="/VerifyOTP" element={<VerifyOTPPage/>}/>
-                        <Route exact path="/CreatePassword" element={<CreatePasswordPage/>}/>
-                        <Route path="*" element={<Page404/>}/>
+                        <Route path="/" element={<Navigate to="/Login" replace />} />
+                        <Route exact path="/login" element={<LoginPage />} />
+                        <Route exact path="/registration" element={<RegistrationPage />} />
+                        <Route exact path="/sendOTP" element={<SendOTPPage />} />
+                        <Route exact path="/verifyOTP" element={<VerifyOTPPage />} />
+                        <Route exact path="/createPassword" element={<CreatePasswordPage />} />
+                        <Route path="*" element={<Page404 />} />
                     </Routes>
                 </BrowserRouter>
-                <FullscreenLoader/>
+                <FullscreenLoader />
             </Fragment>
         );
     }

@@ -24,7 +24,7 @@ const  Login = () => {
                     console.log(res.data);
 
                     // Redirect to dashboard
-                    window.location.href = "/";
+                    window.location.href = "/Super";
                 })
                 .catch((error) => {
                     ErrorToast("Login failed. Please check your credentials.");
@@ -66,7 +66,7 @@ const  Login = () => {
                             <div className="card-body">
                             {/* <img src={logo} className="logo w-20" /> */}
                           
-                                <h3>SIGN IN</h3>
+                                <h3>CMS</h3>
                                 <br/>
                                 <input type="email"
                                  className="form-control" 

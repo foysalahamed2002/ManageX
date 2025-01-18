@@ -2,6 +2,14 @@
 
 // use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\super\PackageController;
+use App\Http\Controllers\super\CompanyController;
+use App\Http\Controllers\super\PaymentController;
+use App\Http\Controllers\super\NoticeController;
+use App\Http\Controllers\client\MemberController;
+use App\Http\Controllers\client\ProjectController;
+use App\Http\Controllers\client\CompanynoticeController;
+use App\Http\Controllers\client\BankAccountController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -20,11 +28,72 @@ Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
     return $request->user();
 });
 
+Route::options('/{any}', function() {
+    return response()->json();
+})->where('any', '.*');
 
 //Authentication
 Route::post('/login',[AuthController::class,'login'] );
 
 Route::group(['middleware'=>'api'],function(){
+//Super Route
+    //Package
+    Route::post('packages', [PackageController::class,'store']);
+    Route::get('packages', [PackageController::class,'index']);
+    Route::get('packages/{id}', [PackageController::class,'show']);
+    Route::put('packages/{id}', [PackageController::class,'update']);
+    Route::delete('packages/{id}', [PackageController::class,'destroy']);
+
+    //Payment
+    Route::get('payment', [PaymentController::class,'index']);
+    Route::post('payment', [PaymentController::class,'store']);
+    Route::get('payment/{id}', [PaymentController::class,'show']);
+    Route::put('payment/{id}', [PaymentController::class,'update']);
+
+    //Notice
+    Route::get('notice', [NoticeController::class,'index']);
+    Route::post('notice', [NoticeController::class,'store']);
+    Route::get('notice/{id}', [NoticeController::class,'show']);
+    Route::put('notice/{id}', [NoticeController::class,'update']);
+    Route::delete('notice/{id}', [NoticeController::class,'destroy']);
+
+    //Company
+    Route::post('companies', [CompanyController::class,'store']);
+    Route::get('companies', [CompanyController::class,'index']);
+    Route::get('companies/{id}', [CompanyController::class,'show']);
+    Route::put('companies/{id}', [CompanyController::class,'update']);
+    Route::delete('companies/{id}', [CompanyController::class,'destroy']);
+    Route::post('/upload-logo', [CompanyController::class, 'uploadLogo']);
+    Route::post('/upload-photo', [CompanyController::class, 'uploadTradeLicencePhoto']);
+
+    //Client Route
+    //Member
+    Route::post('member', [MemberController::class,'store']);
+    Route::get('member', [MemberController::class,'index']);
+    Route::get('member/{id}', [MemberController::class,'show']);
+    Route::put('member/{id}', [MemberController::class,'update']);
+    Route::delete('member/{id}', [MemberController::class,'destroy']);
+    //Project
+    Route::post('project', [ProjectController::class,'store']);
+    Route::get('project', [ProjectController::class,'index']);
+    Route::get('project/{id}', [ProjectController::class,'show']);
+    Route::put('project/{id}', [ProjectController::class,'update']);
+    //Notice
+    Route::get('notices', [CompanynoticeController::class,'index']);
+    Route::post('notices', [CompanynoticeController::class,'store']);
+    Route::get('notices/{id}', [CompanynoticeController::class,'show']);
+    Route::put('notices/{id}', [CompanynoticeController::class,'update']);
+    Route::delete('notices/{id}', [CompanynoticeController::class,'destroy']);
+    //Notice
+    Route::get('bankaccount', [BankAccountController::class,'index']);
+    Route::post('bankaccount', [BankAccountController::class,'store']);
+    Route::get('bankaccount/{id}', [BankAccountController::class,'show']);
+    Route::put('bankaccount/{id}', [BankAccountController::class,'update']);
+    Route::delete('bankaccount/{id}', [BankAccountController::class,'destroy']);
+
+
+    Route::get('user-data', [CompanyController::class,'getUser']);
+    Route::get('total-user', [CompanyController::class,'totalUser']);
     Route::post('logout',[AuthController::class,'logout']);
     Route::post('refresh', [AuthController::class,'refresh']);
     Route::post('me',[AuthController::class,'me']);

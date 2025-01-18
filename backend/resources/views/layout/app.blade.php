@@ -36,7 +36,6 @@
             </div>
 
             @include("layout.header")
-
             @if(Auth::user()->user_type=="super")
             @include("sidebar.superSidebar")
             @elseif(Auth::user()->user_type=="client")

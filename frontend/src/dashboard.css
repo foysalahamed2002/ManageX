@@ -35,4 +35,58 @@ body {
     font-family: 'Poppins', sans-serif !important;
    }
 
+   /* Project income/expense heads box  */
+/* General Container for Tags */
+.tags-container {
+  border: 1px solid #ced4da;
+  border-radius: 0.25rem;
+  padding: 0.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  background: #fefeff;
+  min-height: 38px;
+}
 
+/* Input field within the tags container */
+.tag-input-field {
+  border: none;
+  flex: 1;
+  margin: 2px;
+  outline: none;
+  background: none;
+  font-size: 0.875rem;
+}
+
+/* Style for Selected Tags */
+.selected-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+/* Single Tag Style */
+.single-tag {
+  background: #00A884;
+  color: #fff;
+  padding: 5px 10px;
+  border-radius: 0.25rem;
+  font-size: 0.875rem;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+/* Remove Button for Tags */
+.tag-remove {
+  background: transparent;
+  color: #fff;
+  border: none;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+/* Placeholder Fix for Consistency */
+.tag-input::placeholder {
+  font-size: 0.875rem;
+  color: #6c757d;
+}
