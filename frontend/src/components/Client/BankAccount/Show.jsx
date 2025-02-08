@@ -11,6 +11,10 @@ import loader from "../../../assets/images/loader.gif"
 
 function BankAccountShow() {
 
+    useEffect(() => {
+        document.title = "CMS :: Bank information";
+    }, []);
+
     const [bankAccount,setBankAccount] = useState();
     const [filterText, setFilterText] = useState('');
     const [loading, setLoading] = useState(true);

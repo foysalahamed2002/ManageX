@@ -160,15 +160,15 @@ const handlePhotoFile = (e) => {
     return (
         <Fragment>
             <div className="container-fluid">
+            <form onSubmit={handleSubmit(onSubmit)}>
                 <div className="row">
-                    <div className="col-8">
+                    <div className="col-md-8">
                         <div className="card mt-1">
                             <div className="card-body">
                                 <div className="row">
                                     <h5>Company information</h5>
                                     <hr className="bg-light"/>
 
-                                    <form onSubmit={handleSubmit(onSubmit)}>
                                         <div className="row">
                                             <div className="col-4 p-2">
                                                 <label className="form-label">Date <span style={{ color: "red" }} title='required'>*</span></label>
@@ -301,6 +301,27 @@ const handlePhotoFile = (e) => {
                                             </div>
                                         </div>
                                         <div className="row">
+                                        <div className="col-4 p-2">
+                                                <label className="form-label">Company type <span style={{ color: "red" }} title='required'>*</span></label>
+                                                <select 
+                                                  {
+                                                    ...register('company_type', {
+                                                        required: "company type field is required"
+                                                    })
+                                                    }
+                                                className="form-select form-select-sm" id='exampleFormControlSelect1'>
+                                                    <option value="" selected>Select</option>
+                                                         <option value="membership">Membership</option> 
+                                                         <option value="patnership">Patnership</option> 
+                                                         <option value="both">Both</option> 
+                                                </select>
+                                                {
+
+                                                    errors.packageId && ErrorToast("Package field is required !")
+                                                }
+                                            </div>
+                                        </div>
+                                        <div className="row">
                                         <div className="col-6 p-2">
                                         <label className="form-label">Company Logo </label>
                                         <input 
@@ -346,15 +367,12 @@ const handlePhotoFile = (e) => {
                                         <button disabled={isDisable} className="btn btn-sm my-3 btn-success">Submit</button>
                                     </div>
                                 </div>
-                                    </form>
+                                   
                                 </div>
-                               
-                                    
-
                             </div>
                         </div>
                     </div>
-                    <div className="col-4">
+                    <div className="col-md-4">
                         <div className="card mt-1">
                             <div className="card-body">
                                 <div className="row">
@@ -407,6 +425,7 @@ const handlePhotoFile = (e) => {
                         </div>
                     </div>
                 </div>
+                </form>
             </div>
         </Fragment>
     );

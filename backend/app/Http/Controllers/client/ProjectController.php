@@ -16,13 +16,15 @@ class ProjectController extends Controller
      */
     public function index()
     {
+        $totalProject = Project::count();
         $project = Project::orderBy('created_at','ASC')->get();
         $project=DB::table('projects')->leftJoin('companies','projects.companyId','companies.id')
                 ->select('projects.*','companies.name as company_name')->get();
 
         return response()->json([
             'status' =>true,
-            'data' => $project
+            'data' => $project,
+            'totalProject' => $totalProject
         ]);
     }
 
@@ -88,13 +90,6 @@ class ProjectController extends Controller
     
         }
 
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(string $id)
-    {
-        //
-    }
 
     /**
      * Update the specified resource in storage.
@@ -140,61 +135,37 @@ class ProjectController extends Controller
     // }
     public function update(Request $request, string $id)
 {
-    $project = Project::find($id);
+    $validator = Validator::make($request->all(), [
+        'companyId' => 'sometimes|integer',
+         'startDate' => 'sometimes|required|date',
+         'title' => 'sometimes',
+     ]);
+ 
+     if ($validator->fails()) {
+         return response()->json([
+             'status' => false,
+             'errors' => $validator->errors()
+         ]);
+     }
 
-    if ($project == null) {
+    $model = Project::find($id);
+    if ($model == null) {
         return response()->json([
             'status' => false,
             'message' => 'Project not found!'
         ]);
     }
 
-   
-    $validator = Validator::make($request->all(), [
-        'title' => 'required',
-    ]);
-
-    if ($validator->fails()) {
-        return response()->json([
-            'status' => false,
-            'errors' => $validator->errors()
-        ]);
-    }
-
     // Update fields only if they exist in the request
-    if ($request->has('companyId')) {
-        $project->companyId = $request->companyId;
-    }
-
-    if ($request->has('title')) {
-        $project->title = $request->title;
-    }
-
-    if ($request->has('startDate')) {
-        $project->startDate = $request->startDate;
-    }
-
-    if ($request->has('budget')) {
-        $project->budget = $request->budget;
-    }
-
-    if ($request->has('incomeHeads')) {
-        $project->incomeHeads = $request->incomeHeads;
-    }
-
-    if ($request->has('expenseHeads')) {
-        $project->expenseHeads = $request->expenseHeads;
-    }
-
-    if ($request->has('description')) {
-        $project->description = $request->description;
-    }
-
-    if ($request->has('status')) {
-        $project->status = $request->status;
-    }
-
-    $project->save();
+    $model->companyId = $request->companyId ?? $model->companyId;
+    $model->title = $request->title ?? $model->title;
+    $model->startDate = $request->startDate ?? $model->startDate;
+    $model->budget = $request->budget ?? $model->budget;
+    $model->incomeHeads = $request->incomeHeads ?? $model->incomeHeads;
+    $model->expenseHeads = $request->expenseHeads ?? $model->expenseHeads;
+    $model->description = $request->description ?? $model->description;
+    $model->status = $request->status ?? $model->status;
+    $model->save();
 
     return response()->json([
         'status' => true,

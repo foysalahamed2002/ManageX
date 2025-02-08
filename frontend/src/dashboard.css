@@ -90,3 +90,34 @@ body {
   font-size: 0.875rem;
   color: #6c757d;
 }
+.bg-pannel{
+background: #00A884;
+}
+.pannelTitle{
+  color: #fff;
+  font-weight: 600;
+}
+.tabText{
+  color: #00A884 !important;
+}
+.img-circle {
+  border-radius: 15%;
+}
+.profile-user-img {
+  border: 5px solid #00A884;
+  margin: 0 auto;
+  padding: 1px;
+  width: 110px;
+}
+.img-fluid {
+  max-width: 100%;
+  height: auto;
+}
+.custom-checkbox {
+  accent-color: #00A884; 
+  width: 15px; /* Increase width */
+  height: 15px; /* Increase height */
+  transform: scale(1.1); /* Scale the checkbox */
+  margin: 8px; /* Add some margin for better spacing */
+  float:center;
+}

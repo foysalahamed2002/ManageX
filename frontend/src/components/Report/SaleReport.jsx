@@ -56,7 +56,7 @@ const SaleReport = () => {
 
                                 <div className="col-4 p-2">
                                     <label className="form-label">Date Form:</label>
-                                    <input  ref={(input)=>formRef=input} className="form-control form-control-sm" type="date"/>
+                                    <input  ref={(input)=>formRef=input} className="form-control form-control-sm deadline" type="date"/>
                                 </div>
                                 <div className="col-4 p-2">
                                     <label className="form-label">Date To:</label>

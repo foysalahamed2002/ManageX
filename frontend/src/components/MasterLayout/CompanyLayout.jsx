@@ -2,13 +2,14 @@ import React, { Fragment, useRef } from 'react';
 import { Accordion, Container, Navbar } from 'react-bootstrap';
 import { NavLink } from 'react-router-dom';
 import {AiOutlineUnorderedList, AiOutlineBank,AiOutlineProject,AiOutlineLogout, AiOutlineMenu, AiOutlineUser} from 'react-icons/ai';
-import {BsBagPlus, BsBagX, BsBox, BsCartPlus, BsCircle, BsGraphUp, BsPeople} from 'react-icons/bs';
+import {BsBagPlus, BsBagX, BsBox, BsCartPlus, BsCircle, BsGraphUp, BsPeople,BsCollectionFill } from 'react-icons/bs';
 import {IoCreateOutline} from 'react-icons/io5';
 import {RiDashboardLine} from 'react-icons/ri';
 import { FaUniversity,FaGift,FaUsers,FaHandshake,FaUserSecret} from "react-icons/fa";
 import { TbSettings2 } from "react-icons/tb";
 import { IoIosGift,IoIosNotifications } from "react-icons/io";
 import {TbTruckDelivery} from 'react-icons/tb';
+import { GiExpense } from "react-icons/gi";
 import logo from "../../assets/images/defaultLogo.png"
 import userPhoto from "../../assets/images/user.jpg"
 
@@ -90,51 +91,15 @@ const MasterLayout = (props) => {
         {
           title: 'Add Patner',
           icon: <BsCircle size={16} className="side-bar-subitem-icon" />,
-          url: '/BrandCreateUpdatePage',
+          url: '/patner/create',
         },
         {
           title: 'Patner List',
           icon: (
               <BsCircle  size={16} className="side-bar-subitem-icon" />
           ),
-          url: '/BrandListPage',
+          url: '/patner/list',
         },
-      ],
-    },
-    {
-      title: 'Employees',
-      icon: <FaUsers className="side-bar-item-icon" />,
-      url: '/Product',
-      subMenu: [
-        {
-          title: 'Add Employee',
-          icon: <BsCircle size={16} className="side-bar-subitem-icon" />,
-          url: '/BrandCreateUpdatePage',
-        },
-        {
-          title: 'Employee List',
-          icon: (
-              <BsCircle  size={16} className="side-bar-subitem-icon" />
-          ),
-          url: '/BrandListPage',
-        },
-      ],
-    },
-    {
-      title: 'Bank',
-      icon: <AiOutlineBank className="side-bar-item-icon" />,
-      url: '/Product',
-      subMenu: [
-        {
-        title: 'Bank Accounts',
-        icon: <BsCircle size={16} className="side-bar-subitem-icon" />,
-        url: '/bank-accounts/list',
-      },
-      {
-        title: 'Blance Transfer',
-        icon: <BsCircle size={16} className="side-bar-subitem-icon" />,
-        url: '/Product',
-      }
       ],
     },
     {
@@ -154,6 +119,86 @@ const MasterLayout = (props) => {
           ),
           url: '/project/list',
         },
+      ],
+    },
+    {
+      title: 'Employees',
+      icon: <FaUsers className="side-bar-item-icon" />,
+      url: '/Product',
+      subMenu: [
+        {
+          title: 'Add Employee',
+          icon: <BsCircle size={16} className="side-bar-subitem-icon" />,
+          url: '/employee/create',
+        },
+        {
+          title: 'Employee List',
+          icon: (
+              <BsCircle  size={16} className="side-bar-subitem-icon" />
+          ),
+          url: '/employee/list',
+        },
+      ],
+    },
+    {
+      title: 'Bank',
+      icon: <AiOutlineBank className="side-bar-item-icon" />,
+      url: '/Product',
+      subMenu: [
+        {
+        title: 'Bank Accounts',
+        icon: <BsCircle size={16} className="side-bar-subitem-icon" />,
+        url: '/bank-accounts/list',
+      },
+      {
+        title: 'Blance Transfer',
+        icon: <BsCircle size={16} className="side-bar-subitem-icon" />,
+        url: '/Product',
+      },
+      ],
+    },
+    {
+      title: 'Collection',
+      icon: <BsCollectionFill  className="side-bar-item-icon" />,
+      url: '/Product',
+      subMenu: [
+        {
+          title: 'Share payment',
+          icon: <BsCircle size={16} className="side-bar-subitem-icon" />,
+          url: '/Product',
+        },
+        {
+        title: 'Project revenues',
+        icon: <BsCircle size={16} className="side-bar-subitem-icon" />,
+        url: '/bank-accounts/list',
+      },
+      {
+        title: 'Other revenues',
+        icon: <BsCircle size={16} className="side-bar-subitem-icon" />,
+        url: '/Product',
+      }
+      ],
+    },
+    {
+      title: 'Expense',
+      icon: <GiExpense  className="side-bar-item-icon" />,
+      url: '/Product',
+      subMenu: [
+        {
+          title: 'Salary payments',
+          icon: <BsCircle size={16} className="side-bar-subitem-icon" />,
+          url: '/Product',
+        },
+        {
+        title: 'Invest payments',
+        icon: <BsCircle size={16} className="side-bar-subitem-icon" />,
+        url: '/bank-accounts/list',
+      },
+      {
+        title: 'Other payments',
+        icon: <BsCircle size={16} className="side-bar-subitem-icon" />,
+        url: '/Product',
+      }
       ],
     },
     {
@@ -205,14 +250,14 @@ const MasterLayout = (props) => {
         {
           title: 'Add',
           icon: <BsCircle size={16} className="side-bar-subitem-icon" />,
-          url: '/BrandCreateUpdatePage',
+          url: '/designation/create',
         },
         {
           title: 'List',
           icon: (
               <BsCircle  size={16} className="side-bar-subitem-icon" />
           ),
-          url: '/BrandListPage',
+          url: '/designation/list',
         },
       ],
     },
@@ -283,6 +328,9 @@ const sidebarItems = userType === 'client' ? companySidebarItems : (userType ===
              <NavLink to="/client" end className="d-flex justify-content-center sticky-top bg-white">
                <img src={logo} className="logo w-25" />
              </NavLink>
+        <div className='bg-pannel'>
+          <h5 className='text-center mt-1 pannelTitle fs-5'>Company Pannel</h5>
+        </div>
              <Accordion defaultActiveKey={`${isSidebarAccordionActive()}`}>
                {sidebarItems.map((item, index) => {
                  return item.subMenu.length !== 0 ? (

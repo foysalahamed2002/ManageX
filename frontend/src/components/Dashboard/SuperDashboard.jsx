@@ -10,7 +10,7 @@ const SuperDashboard = () => {
 
     let [companies,setCompanies]=useState();
     let [user,setUser]=useState();
-     const [packages,setPackages] = useState();
+    const [packages,setPackages] = useState();
 
     
         const fetchCompany = async () => {

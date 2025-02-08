@@ -7,6 +7,7 @@ import {ErrorToast, IsEmpty,SuccessToast} from "../../../helper/FormHelper";
 import {apiURL} from '../../../helper/http'
 import { useForm } from "react-hook-form";
 import {useNavigate, useParams} from "react-router-dom";
+import { Nav, Tab } from "react-bootstrap";
 
 
 const MemberEditPage = () => {
@@ -186,13 +187,55 @@ const MemberEditPage = () => {
         <Fragment>
             <div className="container-fluid">
                 <div className="row">
-                    <div className="col-8">
+                    <div className="col-md-4">
+
+                    <div className="card mt-1">
+          <div className="card-body ">
+            <div className="text-center">
+             <img className="profile-user-img  img-fluid rounded-circle" src={'http://localhost:8000/upload/member/photo/' + member.photo} alt="User photo" />
+            </div>
+            <h5 className='text-center'>{member?.name || "N/A"}</h5>
+                <ul class="list-group list-group-unbordered mb-3 mt-2">
+                <li className="list-group-item from-group">
+                    <b className="text-bold">Joining date</b> <a className="float-end">{member?.jDate || "N/A"}</a>
+                  </li>
+                  <li className="list-group-item">
+                    <b className="text-bold">Name</b> <a className="float-end">{member?.name || "N/A"}</a>
+                  </li>
+                  <li className="list-group-item">
+                    <b className="text-bold">Designation</b> <a className="float-end">{member?.designation || "N/A"}</a>
+                  </li>
+                  <li className="list-group-item">
+                    <b className="text-bold">TotalShare</b> <a className="float-end">{member?.totalShare || "N/A"}</a>
+                  </li>
+                  <li className="list-group-item">
+                  <b className="text-bold">Status</b> <a className="float-end"><span className={`badge ${member?.status === 1 ? "bg-pannel" : "bg-danger"}`}>{member?.status === 1 ? "Active" : "Inactive"}</span></a>
+                  </li>
+                </ul>
+
+            </div>
+                   </div>
+                    </div>
+                <div className="col-md-8">
+                  
                         <div className="card mt-1">
                             <div className="card-body">
-                                <div className="row">
+                                  <Tab.Container defaultActiveKey="details">
+                                     <Nav variant="tabs">
+                                       <Nav.Item>
+                                         <Nav.Link eventKey="details" className="tabText">Details</Nav.Link>
+                                            </Nav.Item>
+                                                <Nav.Item>
+                                                    <Nav.Link eventKey="loginfo" className="tabText">Login info</Nav.Link>
+                                                </Nav.Item>
+                                            <Nav.Item>
+                                        </Nav.Item>
+                                    </Nav>
+                                     <Tab.Content>
+                                <Tab.Pane eventKey="details">
+                                    <div className="row mt-3">
                                     <h5>Member Detail </h5>
                                     <hr className="bg-light"/>
-
                                     <form onSubmit={handleSubmit(onSubmit)}>
                                         <div className="row">
                                             <div className="col-4 p-2">
@@ -453,17 +496,11 @@ const MemberEditPage = () => {
                                         </div>
                                     </form>
                                 </div>
-                               
-                            </div>
-                        </div>
-                    </div>
-                    <div className="col-4">
-                        <div className="card mt-1">
-                            <div className="card-body">
-                                <div className="row">
-                                    <h5 >Login info</h5>
+                        </Tab.Pane>
+                        <Tab.Pane eventKey="loginfo">
+                          <div className="row mt-3">
+                                    <h5 >Login information</h5>
                                     <hr className="bg-light"/>
-                                
                                     <div className="col-6 p-2">
                                         <label className="form-label">Role</label>
                                         <select className="form-select form-select-sm" id='exampleFormControlSelect1'>
@@ -473,10 +510,6 @@ const MemberEditPage = () => {
                                       
                                     </div>
                                     <div className="col-6 p-2">
-                                        <label className="form-label">Login Name</label>
-                                        <input className="form-control form-control-sm" type="text"/>
-                                    </div>
-                                    <div className="col-6 p-2">
                                         <label className="form-label">Login Email </label>
                                         <input className="form-control form-control-sm" type="text"/>
                                     </div>
@@ -484,33 +517,32 @@ const MemberEditPage = () => {
                                         <label className="form-label">Login Phone </label>
                                         <input className="form-control form-control-sm" type="text"/>
                                     </div>
-                                    <div className="col-12 p-2">
-                                        <label className="form-label">Nid Number</label>
-                                        <input className="form-control form-control-sm" type="text"/>                                     
-                                    </div>
+                                   
                                     <div className="col-6 p-2">
-                                        <label className="form-label">Password </label>
+                                        <label className="form-label">New Password </label>
                                         <input  className="form-control form-control-sm" type="text"/>
                                     </div>
                                     <div className="col-6 p-2">
                                         <label className="form-label">Confirm Password </label>
                                         <input className="form-control form-control-sm" type="text"/>
                                     </div>
-                                    <div className="col-6 p-2">
-                                        <label className="form-label">Photo </label>
-                                        <input  className="form-control form-control-md" type="file"/>
-                                    </div>
-                                    <div className="col-6 p-2">
-                                        <label className="form-label">Nid Photo </label>
-                                        <input className="form-control form-control-md" type="file"/>
+                                    <div className="row">
+                                            <div className="col-4 p-2">
+                                                <button className="btn btn-sm my-3 btn-success">Submit</button>
+                                            </div>
                                     </div>
                                 </div>
-                              
+                        </Tab.Pane>
+                                     </Tab.Content>
+                                  </Tab.Container>
                             </div>
-                        </div>
+                        
+                 
+                </div>
                     </div>
                 </div>
-            </div>
+
+            </div> 
         </Fragment>
     );
 };

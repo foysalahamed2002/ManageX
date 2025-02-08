@@ -18,13 +18,15 @@ class MemberController extends Controller
      */
     public function index()
     {
+        $totalMember = Member::count();
         $member = Member::orderBy('created_at','ASC')->get();
         $member=DB::table('members')->leftJoin('companies','members.companyId','companies.id')
                 ->select('members.*','companies.name as company_name')->get();
 
         return response()->json([
             'status' =>true,
-            'data' => $member
+            'data' => $member,
+            'totalMember'=> $totalMember
         ]);
     }
 

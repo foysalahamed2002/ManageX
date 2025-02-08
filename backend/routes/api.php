@@ -10,6 +10,11 @@ use App\Http\Controllers\client\MemberController;
 use App\Http\Controllers\client\ProjectController;
 use App\Http\Controllers\client\CompanynoticeController;
 use App\Http\Controllers\client\BankAccountController;
+use App\Http\Controllers\client\DesignationController;
+use App\Http\Controllers\client\EmployeeController;
+use App\Http\Controllers\client\PatnerController;
+use App\Http\Controllers\PermissionController;
+use App\Http\Controllers\RolesController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -84,17 +89,60 @@ Route::group(['middleware'=>'api'],function(){
     Route::get('notices/{id}', [CompanynoticeController::class,'show']);
     Route::put('notices/{id}', [CompanynoticeController::class,'update']);
     Route::delete('notices/{id}', [CompanynoticeController::class,'destroy']);
-    //Notice
+    //bankaccount
     Route::get('bankaccount', [BankAccountController::class,'index']);
     Route::post('bankaccount', [BankAccountController::class,'store']);
     Route::get('bankaccount/{id}', [BankAccountController::class,'show']);
     Route::put('bankaccount/{id}', [BankAccountController::class,'update']);
     Route::delete('bankaccount/{id}', [BankAccountController::class,'destroy']);
-
+    //BalanceTransfer
+    Route::get('balancetransfer', [BankAccountController::class,'index']);
+    Route::post('balancetransfer', [BankAccountController::class,'store']);
+    Route::get('balancetransfer/{id}', [BankAccountController::class,'show']);
+    Route::put('balancetransfer/{id}', [BankAccountController::class,'update']);
+    Route::delete('balancetransfer/{id}', [BankAccountController::class,'destroy']);
+    //Designation 
+    Route::get('designation', [DesignationController::class,'index']);
+    Route::post('designation', [DesignationController::class,'store']);
+    Route::get('designation/{id}', [DesignationController::class,'show']);
+    Route::put('designation/{id}', [DesignationController::class,'update']);
+    Route::delete('designation/{id}', [DesignationController::class,'destroy']);
+    //Employee 
+    Route::get('employees', [EmployeeController::class,'index']);
+    Route::post('employees', [EmployeeController::class,'store']);
+    Route::get('employees/{id}', [EmployeeController::class,'show']);
+    Route::put('employees/{id}', [EmployeeController::class,'update']);
+    Route::delete('employees/{id}', [EmployeeController::class,'destroy']);
+    //Patner 
+    Route::get('patner', [PatnerController::class,'index']);
+    Route::post('patner', [PatnerController::class,'store']);
+    Route::get('patner/{id}', [PatnerController::class,'show']);
+    Route::put('patner/{id}', [PatnerController::class,'update']);
+    Route::delete('patner/{id}', [PatnerController::class,'destroy']);
+    //Notice
+    Route::post('notice', [NoticeController::class, 'store']);
+    Route::get('notice', [NoticeController::class, 'index']);
+    Route::put('notice/{id}', [NoticeController::class, 'update']);
+    Route::get('notice/{id}', [NoticeController::class, 'show']);
+    Route::delete('notice/{id}', [NoticeController::class, 'destroy']);
+    //Permission
+    Route::get('permission', [PermissionController::class, 'index'])->name('permission.index');
+    Route::post('permission', [PermissionController::class, 'store'])->name('permission.store');
+    Route::get('permission/{id}', [PermissionController::class, 'edit'])->name('permission.edit');
+    Route::post('permission/{id}', [PermissionController::class, 'update'])->name('permission.update');
+    Route::delete('permission', [PermissionController::class, 'destroy'])->name('permission.delete');
+    //Roles
+    Route::get('roles', [RolesController::class, 'index']);
+    Route::post('roles', [RolesController::class, 'store']);
+    Route::get('roles/{id}', [RolesController::class, 'edit']);
+    Route::post('roles/{id}', [RolesController::class, 'update']);
+    Route::delete('roles', [RolesController::class, 'destroy']);
 
     Route::get('user-data', [CompanyController::class,'getUser']);
     Route::get('total-user', [CompanyController::class,'totalUser']);
     Route::post('logout',[AuthController::class,'logout']);
     Route::post('refresh', [AuthController::class,'refresh']);
     Route::post('me',[AuthController::class,'me']);
+
 });
+

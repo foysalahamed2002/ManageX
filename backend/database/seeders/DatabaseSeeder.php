@@ -15,9 +15,10 @@ class DatabaseSeeder extends Seeder
         \App\Models\User::factory(1)->create();
 
         \App\Models\User::factory()->create([
-            'name' => 'patner',
-            'email' => 'patner@gmail.com',
-            'password' => bcrypt('patner123')
+            'name' => 'employee',
+            'email' => 'employee@gmail.com',
+            'user_type' => 'emp',
+            'password' => bcrypt('employee123')
         ]);
     }
 }

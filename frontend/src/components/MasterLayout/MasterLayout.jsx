@@ -5,6 +5,7 @@ import {AiOutlineUnorderedList, AiOutlineBank, AiOutlineLogout, AiOutlineMenu, A
 import {BsBagPlus, BsBagX, BsBox, BsCartPlus, BsCircle, BsGraphUp, BsPeople} from 'react-icons/bs';
 import {IoCreateOutline} from 'react-icons/io5';
 import {RiDashboardLine} from 'react-icons/ri';
+import { MdOutlineSms } from "react-icons/md";
 import { FaUniversity,FaGift,FaUsers} from "react-icons/fa";
 import { TbSettings2 } from "react-icons/tb";
 import { IoIosGift,IoIosNotifications } from "react-icons/io";
@@ -108,6 +109,25 @@ const MasterLayout = (props) => {
       ],
     },
     {
+      title: 'Sms',
+      icon: <MdOutlineSms  className="side-bar-item-icon" />,
+      url: '/super',
+      subMenu: [
+        {
+          title: 'Add Notice',
+          icon: <BsCircle size={16} className="side-bar-subitem-icon" />,
+          url: '/notice/create',
+        },
+        {
+          title: 'Notice List',
+          icon: (
+              <BsCircle size={16} className="side-bar-subitem-icon" />
+          ),
+          url: '/notice/list',
+        },
+      ],
+    },
+    {
       title: 'Notice',
       icon: <IoIosNotifications className="side-bar-item-icon" />,
       url: '/super',
@@ -134,7 +154,7 @@ const MasterLayout = (props) => {
         {
           title: 'Roles and Permission',
           icon: <BsCircle size={16} className="side-bar-subitem-icon" />,
-          url: '/PackageCreatePage',
+          url: '/roles',
         },
         {
           title: 'All Users',
@@ -162,6 +182,34 @@ const MasterLayout = (props) => {
     //     },
     //   ],
     // },
+   
+    {
+      title: 'Report',
+      icon: <BsGraphUp className="side-bar-item-icon" />,
+      url: '/Report',
+      subMenu: [
+        {
+          title: 'Project Report',
+          icon: <BsCircle size={16} className="side-bar-subitem-icon" />,
+          url: '/SaleReportPage',
+        },
+        // {
+        //   title: 'Return Report',
+        //   icon: <BsCircle size={16} className="side-bar-subitem-icon" />,
+        //   url: '/ReturnReportPage',
+        // },
+        // {
+        //   title: 'Purchase Report',
+        //   icon: <BsCircle size={16} className="side-bar-subitem-icon" />,
+        //   url: '/PurchaseReportPage',
+        // },
+        {
+          title: 'Expense Report',
+          icon: <BsCircle size={16} className="side-bar-subitem-icon" />,
+          url: '/ExpenseReportPage',
+        },
+      ],
+    },
     {
       title: 'Settings',
       icon: <TbSettings2  className="side-bar-item-icon" />,
@@ -279,8 +327,8 @@ const sidebarItems = userType === 'super' ? superSidebarItems : adminSidebarItem
         <NavLink to="/super" end className="d-flex justify-content-center sticky-top bg-white">
           <img src={logo} className="logo w-25" />
         </NavLink>
-        <div className='bg-light'>
-        <h5 className='text-center mt-1 side-bar-item-caption fs-5'>Super Pannel</h5>
+        <div className='bg-pannel'>
+        <h5 className='text-center mt-1 pannelTitle fs-5'>Super Pannel</h5>
         </div>
         <Accordion defaultActiveKey={`${isSidebarAccordionActive()}`}>
           {sidebarItems.map((item, index) => {

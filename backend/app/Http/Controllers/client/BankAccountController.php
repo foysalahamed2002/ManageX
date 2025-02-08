@@ -77,7 +77,17 @@ class BankAccountController extends Controller
      */
     public function show(string $id)
     {
-        //
+        $bank = Bankaccount::find($id);
+    if ($bank == null) {
+        return response()->json([
+            'status' => false,
+            'message' => 'Bank account information not found!'
+        ]);
+    }
+    return response()->json([
+        'status' => true,
+        'data' => $bank,
+    ]);
     }
 
     /**
@@ -93,7 +103,39 @@ class BankAccountController extends Controller
      */
     public function update(Request $request, string $id)
     {
-        //
+        $bank = Bankaccount::find($id);
+    
+        if ($bank == null) {
+            return response()->json([
+                'status' => false,
+                'message' => 'Bank account information not found!'
+            ]);
+        }
+    
+        $validator = Validator::make($request->all(),[
+            'bank' => 'required',
+        ]);
+    
+        if ($validator->fails()) {
+            return response()->json([
+                'status' => false,
+                'errors' => $validator->errors()
+            ]);
+        }
+    
+        $bank->companyId = $request->companyId;
+        $bank->createdDate = $request->createdDate;
+        $bank->bank = $request->bank;
+        $bank->accountName = $request->accountName;
+        $bank->accountNo = $request->accountNo;
+        $bank->startBalance = $request->startBalance;
+        $bank->status = $request->status;
+        $bank->save();
+    
+        return response()->json([
+            'status' => true,
+            'message' => 'Bank account information updated successfully!'
+        ]);
     }
 
     /**

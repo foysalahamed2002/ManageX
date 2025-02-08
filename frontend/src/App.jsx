@@ -7,7 +7,7 @@ import SuperDashboardPage from "./pages/Dashboard/SuperDashboardPage";
 import AdminDashboardPage from "./pages/Dashboard/AdminDashboardPage";
 import PatnerDashboardPage from "./pages/Dashboard/PatnerDashboard";
 import MemberDashboardPage from "./pages/Dashboard/MemberDashboardPage";
-
+import EmployeeDashboardPage from "./pages/Dashboard/EmployeeDashboardPage";
 
 import Page404 from "./pages/NotFound/Page404";
 import FullscreenLoader from "./components/MasterLayout/FullscreenLoader";
@@ -53,7 +53,27 @@ import BankAccountCreatePage from "./pages/Client/BankAccount/Create";
 import BankAccountShow from "./pages/Client/BankAccount/Show";
 import BankAccountEdit from "./pages/Client/BankAccount/Edit";
 
-// import ProtectedRoute from "./components/Layout/ProtectedRoute";
+import BalanceTransferCreatePage from "./pages/Client/balanceTransfer/Create";
+import BalanceTransferShow from "./pages/Client/balanceTransfer/Show";
+import BalanceTransferEdit from "./pages/Client/balanceTransfer/Edit";
+
+import DesignationCreatePage from "./pages/Client/Designation/Create";
+import DesignationShow from "./pages/Client/Designation/Show";
+import DesignationEdit from "./pages/Client/Designation/Edit";
+
+import EmployeeCreatePage from "./pages/Client/Employee/Create";
+import EmployeeShow from "./pages/Client/Employee/Show";
+import EmployeeEdit from "./pages/Client/Employee/Edit";
+
+import PermissionCreatePage from "./pages/Super/Permission/Create";
+import PermissionShow from "./pages/Super/Permission/Show";
+import PermissionEdit from "./pages/Super/Permission/Edit";
+
+import PatnerCreatePage from "./pages/Client/Patner/Create";
+import PatnerShow from "./pages/Client/Patner/Show";                
+import PatnerEdit from "./pages/Client/Patner/Edit";
+
+import ProtectedRoute from "./components/Layout/ProtectedRoute.jsx";
 import './dashboard.css';
 const App = () => {
 
@@ -63,32 +83,44 @@ const App = () => {
                 <BrowserRouter>
                     <Routes>
                         {/* Dashboard */}
+                        <Route
+                            path="/super"
+                            element={
+                                // <ProtectedRoute role="super">
+                                    <SuperDashboardPage />
+                                //  </ProtectedRoute>
+                            }
+                        />
+
                         {/* <Route exact path="/" element={<DashboardPage />} /> */}
-                        <Route exact path="/super" element={<SuperDashboardPage />} />
+                        {/* <Route exact path="/super" element={<SuperDashboardPage />} /> */}
                         <Route exact path="/client" element={<AdminDashboardPage />} />
                         <Route exact path="/patner" element={<PatnerDashboardPage />} />
                         <Route exact path="/member" element={<MemberDashboardPage />} />
+                        <Route exact path="/employee" element={<EmployeeDashboardPage />} />
+
 
                         {/* Super Route*/}
                         {/* Package */}
                         <Route exact path="/package/create" element={<PackageCreatePage />} />
                         <Route exact path="/package/list" element={<PackageShowPage />} />
                         <Route exact path="/package/edit/:id" element={<PackageEditPage />} />
-
                          {/* Payments */}
                          <Route exact path="/payments/create" element={<PaymentCreatePage />} />
                          <Route exact path="/payments/show" element={<PaymentShow />} />
                          <Route exact path="/payments/edit/:id" element={<PaymentEdit />} />
-
                         {/* Company */}
                         <Route exact path="/company/create" element={<CompanyCreatePage />} />
                         <Route exact path="/company/list" element={<CompanyListPage />} />
                         <Route exact path="/company/edit/:id" element={<CompanyEditPage />} />
-
                         {/* Notice */}
                         <Route exact path="/notice/create" element={<NoticeCreatePage />} />
                         <Route exact path="/notice/list" element={<NoticeShow />} />
                         <Route exact path="/notice/edit/:id" element={<NoticeEdit />} />
+                        {/* Permission */}
+                        <Route exact path="/roles" element={<PermissionCreatePage />} />
+                        <Route exact path="/permission/list" element={<PermissionShow />} />
+                        <Route exact path="/permission/detail/:id" element={<PermissionEdit />} />
                         {/* Super end */}
 
                         {/* Client Route*/}
@@ -108,7 +140,22 @@ const App = () => {
                         <Route exact path="/notices/create" element={<ClientNoticeCreatePage />} />
                         <Route exact path="/notices/list" element={<ClientNoticeShow />} />
                         <Route exact path="/notices/details/:id" element={<ClientNoticeEdit />} />
-
+                        {/* Bank Transfer */}
+                        <Route exact path="/balance-transfers/create" element={<BalanceTransferCreatePage />} />
+                        <Route exact path="/balance-transfers/list" element={<BalanceTransferShow />} />
+                        <Route exact path="/balance-transfers/details/:id" element={<BalanceTransferEdit />} />
+                         {/* Designation */}
+                        <Route exact path="/designation/create" element={<DesignationCreatePage />} />
+                        <Route exact path="/designation/list" element={<DesignationShow />} />
+                        <Route exact path="/designation/details/:id" element={<DesignationEdit />} />
+                         {/* Employee */}
+                        <Route exact path="/employee/create" element={<EmployeeCreatePage />} />
+                        <Route exact path="/employee/list" element={<EmployeeShow />} />
+                        <Route exact path="/employee/details/:id" element={<EmployeeEdit />} />
+                        {/* Patner */}
+                        <Route exact path="/patner/create" element={<PatnerCreatePage />} />
+                        <Route exact path="/patner/list" element={<PatnerShow />} />
+                        <Route exact path="/patner/details/:id" element={<PatnerEdit />} />
 
                         <Route exact path="/PurchaseReportPage" element={<PurchaseReportPage />} />
                         <Route exact path="/ReturnReportPage" element={<ReturnReportPage />} />
@@ -127,6 +174,7 @@ const App = () => {
                     </Routes>
                 </BrowserRouter>
                 <FullscreenLoader />
+                <FullscreenLoader />
             </Fragment>
         );
     }
@@ -144,6 +192,7 @@ const App = () => {
                         <Route path="*" element={<Page404 />} />
                     </Routes>
                 </BrowserRouter>
+                <FullscreenLoader />
                 <FullscreenLoader />
             </Fragment>
         );

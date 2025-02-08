@@ -15,7 +15,7 @@ import userPhoto from "../../assets/images/user.jpg"
 import {getUserDetails, removeSessions} from "../../helper/SessionHelper";
 import AuthUser from '../../AuthApi/AuthUser';
 
-const MasterLayout = (props) => {
+const PatnerLayout = (props) => {
   let contentRef, sideNavRef,topNavRef = useRef();
 
   const MenuBarClickHandler = () => {
@@ -69,11 +69,6 @@ const MasterLayout = (props) => {
       icon: <FaUniversity   className="side-bar-item-icon" />,
       url: '/Customer',
       subMenu: [
-        // {
-        //   title: 'Add Company',
-        //   icon: <BsCircle size={16} className="side-bar-subitem-icon" />,
-        //   url: '/company/create',
-        // },
         {
           title: 'Project information',
           icon: (
@@ -83,42 +78,27 @@ const MasterLayout = (props) => {
         },
       ],
     },
-    {
-      title: 'Packages',
+{
+      title: 'Income',
       icon: <FaGift    className="side-bar-item-icon" />,
       url: '/Customer',
       subMenu: [
         {
-          title: 'Add Package',
-          icon: <BsCircle size={16} className="side-bar-subitem-icon" />,
-          url: '/package/create',
-        },
-        {
-          title: 'Package List',
+          title: 'Income details',
           icon: (
               <BsCircle size={16} className="side-bar-subitem-icon" />
           ),
           url: '/package/list',
         },
-        {
-          title: 'Payments',
-          icon: <BsCircle size={16} className="side-bar-subitem-icon" />,
-          url: '/payments/show',
-        },
       ],
     },
     {
-      title: 'Notice',
+      title: 'Expense',
       icon: <IoIosNotifications className="side-bar-item-icon" />,
       url: '/super',
       subMenu: [
         {
-          title: 'Add Notice',
-          icon: <BsCircle size={16} className="side-bar-subitem-icon" />,
-          url: '/notice/create',
-        },
-        {
-          title: 'Notice List',
+          title: 'Expense details',
           icon: (
               <BsCircle size={16} className="side-bar-subitem-icon" />
           ),
@@ -127,53 +107,12 @@ const MasterLayout = (props) => {
       ],
     },
     {
-      title: 'User Management',
-      icon: <FaUsers    className="side-bar-item-icon" />,
-      url: '/Customer',
-      subMenu: [
-        {
-          title: 'Roles and Permission',
-          icon: <BsCircle size={16} className="side-bar-subitem-icon" />,
-          url: '/PackageCreatePage',
-        },
-        {
-          title: 'All Users',
-          icon: (
-              <BsCircle size={16} className="side-bar-subitem-icon" />
-          ),
-          url: '/PackageList',
-        },
-      ],
-    },
-    // {
-    //   title: 'Report',
-    //   icon: <BsGraphUp className="side-bar-item-icon" />,
-    //   url: '/Report',
-    //   subMenu: [
-    //     {
-    //       title: 'Project Report',
-    //       icon: <BsCircle size={16} className="side-bar-subitem-icon" />,
-    //       url: '/SaleReportPage',
-    //     },
-    //     {
-    //       title: 'Expense Report',
-    //       icon: <BsCircle size={16} className="side-bar-subitem-icon" />,
-    //       url: '/ExpenseReportPage',
-    //     },
-    //   ],
-    // },
-    {
       title: 'Settings',
       icon: <TbSettings2  className="side-bar-item-icon" />,
       url: '',
       subMenu: [
            {
-            title: 'System Data',
-            icon: <BsCircle size={16} className="side-bar-subitem-icon" />,
-            url: '/CustomerCreateUpdatePage',
-           },
-           {
-            title: 'Templete Data',
+            title: 'Profile',
             icon: <BsCircle size={16} className="side-bar-subitem-icon" />,
             url: '/CustomerCreateUpdatePage',
            }
@@ -276,11 +215,11 @@ const sidebarItems = userType === 'super' ? superSidebarItems : adminSidebarItem
         </Container>
       </Navbar>
       <div ref={(div) => { sideNavRef = div }} className="side-nav-open border-radius-0 card">
-        <NavLink to="/super" end className="d-flex justify-content-center sticky-top bg-white">
+        <NavLink to="/patner" end className="d-flex justify-content-center sticky-top bg-white">
           <img src={logo} className="logo w-25" />
         </NavLink>
-        <div className='bg-light'>
-        <h5 className='text-center mt-1 side-bar-item-caption fs-5'>Patner Pannel</h5>
+        <div className='bg-pannel'>
+        <h5 className='text-center mt-1 pannelTitle fs-5'>Patner Pannel</h5>
         </div>
         <Accordion defaultActiveKey={`${isSidebarAccordionActive()}`}>
           {sidebarItems.map((item, index) => {
@@ -331,4 +270,4 @@ const sidebarItems = userType === 'super' ? superSidebarItems : adminSidebarItem
   
 };
 
-export default MasterLayout;
+export default PatnerLayout;

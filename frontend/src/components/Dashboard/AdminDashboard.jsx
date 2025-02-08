@@ -12,6 +12,83 @@ const AdminDashboard = () => {
 
     const [notices, setNotices] = useState([]);
     const [loading, setLoading] = useState(true);
+    const [project,setProject] = useState();
+    const [bankAccount,setBankAccount] = useState();
+    const [member,setMember] = useState();
+
+
+    const fetchProject = async () => {
+        try {
+            const res = await fetch('http://localhost:8000/api/project', {
+                method: 'GET',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json',
+                }
+            });
+
+            if (!res.ok) {
+                throw new Error(`Network response was not ok: ${res.statusText}`);
+            }
+
+            const result = await res.json();
+            setProject(result.totalProject);
+        } catch (error) {
+            console.error('Error fetching project:', error);
+        }
+    }
+    
+    useEffect(() => {
+    fetchProject();
+    }, []);
+
+    const bankAccounts = async () => {
+        try {
+            const res = await fetch('http://localhost:8000/api/bankaccount', {
+                method: 'GET',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json',
+                }
+            });
+
+            if (!res.ok) {
+                throw new Error(`Network response was not ok: ${res.statusText}`);
+            }
+
+            const result = await res.json();
+            setBankAccount(result.activeBankaccCount);
+        } catch (error) {
+            console.error('Error fetching bank account:', error);
+        }
+    }
+    
+    useEffect(() => {
+        bankAccounts();
+    }, []);
+
+    const fetchmember = async () => {
+        try {
+            const res = await fetch('http://localhost:8000/api/member', {
+                method: 'GET',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json',
+                }
+            });
+            if (!res.ok) {
+                throw new Error(`Network response was not ok: ${res.statusText}`);
+            }
+            const result = await res.json();
+            setMember(result.totalMember);
+        } catch (error) {
+            console.error('Error fetching member:', error);
+        }
+    }
+    
+    useEffect(() => {
+        fetchmember();
+    }, []);
 
     const fetchNotice = async () => {
         try {
@@ -88,10 +165,10 @@ const AdminDashboard = () => {
     ];
 
     const data = [
-        { title: 'Total Project', value: '100', color: 'linear-gradient(135deg, #f6d365 0%, #fda085 100%)' },
-        { title: 'Total Bank Accounts', value: '100', color: 'linear-gradient(135deg, #a1c4fd 0%, #c2e9fb 100%)' },
+        { title: 'Total Project', value: project !== undefined ? project : 'Loading...', color: 'linear-gradient(135deg, #f6d365 0%, #fda085 100%)' },
+        { title: 'Total Bank Accounts', value: bankAccount !== undefined ? bankAccount : 'Loading...', color: 'linear-gradient(135deg, #a1c4fd 0%, #c2e9fb 100%)' },
         { title: 'Total Employees', value: '100', color: 'linear-gradient(135deg, #d4fc79 0%, #96e6a1 100%)' },
-        { title: 'Total Member', value: '100', color: 'linear-gradient(135deg, #fbc2eb 0%, #a6c1ee 100%)' },
+        { title: 'Total Member', value: member !== undefined ? member : 'Loading...', color: 'linear-gradient(135deg, #fbc2eb 0%, #a6c1ee 100%)' },
     ];
     // Static totals
     const staticExpenseTotal = 7000;

@@ -111,7 +111,6 @@ const MemberLayout = (props) => {
         },
       ],
     },
-  
     {
       title: 'Settings',
       icon: <TbSettings2  className="side-bar-item-icon" />,
@@ -224,8 +223,8 @@ const sidebarItems = userType === 'super' ? superSidebarItems : adminSidebarItem
         <NavLink to="/member" end className="d-flex justify-content-center sticky-top bg-white">
           <img src={logo} className="logo w-25" />
         </NavLink>
-        <div className='bg-light'>
-        <h5 className='text-center mt-1 side-bar-item-caption fs-5'>Member Pannel</h5>
+        <div className='bg-pannel'>
+        <h5 className='text-center mt-1 pannelTitle  fs-5'>Member Pannel</h5>
         </div>
         <Accordion defaultActiveKey={`${isSidebarAccordionActive()}`}>
           {sidebarItems.map((item, index) => {

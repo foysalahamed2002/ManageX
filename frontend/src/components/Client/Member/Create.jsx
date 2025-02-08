@@ -174,7 +174,6 @@ const MemberCreatePage = () => {
                                 <div className="row">
                                     <h5>Member information</h5>
                                     <hr className="bg-light"/>
-
                                     <form onSubmit={handleSubmit(onSubmit)}>
                                         <div className="row">
                                             <div className="col-4 p-2">
